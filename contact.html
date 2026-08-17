@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — LensCraft | Milo Edwards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-black: #000000;
+    --color-gray: #666666;
+    --color-accent: #EFA07B;
+    --color-white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #000000 0%, #0d0d0d 45%, #4a4a4a 100%);
+    color: var(--color-white);
+    min-height: 100vh;
+  }
+
+  /* ---------- NAV ---------- */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 64px 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    padding-bottom: 6px;
+    transition: color 0.25s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible { color: var(--color-accent); }
+
+  .nav-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  .nav-toggle { display: none; }
+
+  /* ---------- CONTACT SECTION ---------- */
+  .contact {
+    padding: 100px 64px 90px;
+  }
+
+  .contact-heading {
+    font-size: 40px;
+    font-weight: 400;
+    margin-bottom: 60px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1150px;
+  }
+
+  /* form */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--color-white);
+    color: var(--color-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    padding: 18px 20px;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: var(--color-white);
+    opacity: 0.9;
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+    min-height: 220px;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .send-btn {
+    margin-top: 8px;
+    align-self: flex-start;
+    padding: 20px 60px;
+    background: var(--color-black);
+    border: 1px solid var(--color-white);
+    color: var(--color-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .send-btn:hover,
+  .send-btn:focus-visible {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-black);
+  }
+
+  /* info column */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-block {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-white);
+  }
+
+  .info-block:last-child {
+    border-bottom: none;
+  }
+
+  .info-label {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .info-value {
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .info-label .inline-value {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .socials {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 6px;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .socials a:nth-child(3) { border-radius: 50%; }
+
+  .socials a:hover,
+  .socials a:focus-visible {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-black);
+  }
+
+  .socials svg { width: 16px; height: 16px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .contact { padding: 90px 32px 70px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    .contact-heading { font-size: 32px; margin-bottom: 40px; }
+  }
+
+  @media (max-width: 620px) {
+    .navbar { padding: 24px 24px 0; }
+    .nav-links {
+      position: fixed;
+      inset: 0 0 0 auto;
+      height: 100vh;
+      width: min(75%, 300px);
+      background: #0a0a0a;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .nav-links.open { transform: translateX(0); }
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-toggle span { width: 22px; height: 2px; background: var(--color-white); }
+    .send-btn { width: 100%; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M12 3c-3 2-5 5-5 8a5 5 0 0 0 10 0c0-3-2-6-5-8z"/>
+      <path d="M12 21c3-2 5-5 5-8"/>
+    </svg>
+    LensCraft
+  </div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Me</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="contact">
+  <h1 class="contact-heading">Get&nbsp; In Touch</h1>
+
+  <div class="contact-grid">
+    <form class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your&nbsp; Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="send-btn">Send Message</button>
+    </form>
+
+    <div class="contact-info">
+      <div class="info-block">
+        <p class="info-label">Email:</p>
+        <p class="info-value">deepa.mathi@example.com</p>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label">Phone: <span class="inline-value">+91 9876543210</span></p>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label" style="margin-bottom: 16px;">Follow Me:</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1c.5 1.6 2 2.8 3.8 2.9A8.2 8.2 0 0 1 2 18.6a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.6-6.2 11.6-11.6v-.5c.8-.6 1.5-1.3 2.1-2.1z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M14 8.5h-1.5A1.5 1.5 0 0 0 11 10v1.5H9V14h2v6h2.2v-6h1.8l.3-2.5h-2.1V10c0-.4.2-.7.7-.7H14z" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  document.querySelector('.contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thanks for reaching out! This form is a front-end demo — connect it to a backend or form service (e.g. Formspree) to actually send messages.');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me — LensCraft | Milo Edwards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-black: #000000;
+    --color-gray: #666666;
+    --color-accent: #EFA07B;
+    --color-white: #ffffff;
+    --color-light-panel: #E9E9E9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(160deg, #000000 0%, #1a1a1a 35%, #4d4d4d 100%);
+    color: var(--color-white);
+    min-height: 100vh;
+  }
+
+  /* ---------- header / nav (shared with homepage) ---------- */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 64px 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo svg { width: 26px; height: 26px; }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    list-style: none;
+  }
+
+  .nav__links a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    padding-bottom: 6px;
+    transition: color 0.25s ease;
+  }
+
+  .nav__links a:hover { color: var(--color-accent); }
+
+  .nav__links a.active { text-decoration: underline; text-underline-offset: 8px; }
+
+  /* ---------- about section ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: 0.85fr 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 110px 64px 140px;
+  }
+
+  /* left framed portrait */
+  .about__portrait {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    justify-self: start;
+  }
+
+  .about__portrait-frame {
+    position: absolute;
+    top: -40px;
+    left: 45px;
+    right: -45px;
+    bottom: 40px;
+    border: 1px solid var(--color-black);
+    z-index: 0;
+  }
+
+  .about__portrait img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    display: block;
+  }
+
+  /* middle text */
+  .about__text {
+    max-width: 640px;
+  }
+
+  .about__eyebrow {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-white);
+    margin-bottom: 28px;
+  }
+
+  .about__body {
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-weight: 300;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* right stacked / layered photo */
+  .about__stack {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    justify-self: end;
+  }
+
+  .about__stack-panel {
+    position: absolute;
+    background: var(--color-light-panel);
+  }
+
+  .about__stack-panel--back {
+    top: 0;
+    left: 0;
+    width: 88%;
+    height: 88%;
+  }
+
+  .about__stack-panel--front {
+    right: 0;
+    bottom: 0;
+    width: 88%;
+    height: 88%;
+  }
+
+  .about__stack img {
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    width: 76%;
+    height: 76%;
+    object-fit: cover;
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  /* bottom ticker line */
+  .about__ticker {
+    padding: 0 64px 60px;
+    font-size: clamp(20px, 2.6vw, 34px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.2px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+    .about {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      padding: 70px 32px 90px;
+      gap: 70px;
+    }
+    .about__portrait,
+    .about__stack { justify-self: center; }
+    .about__portrait-frame { left: 20px; right: -20px; }
+    .about__ticker { text-align: center; padding: 0 32px 50px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav { padding: 24px 24px 0; }
+    .nav__links { gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav__links a { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18M3 12h18"/>
+    </svg>
+    LensCraft
+  </div>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About Me</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="about">
+  <div class="about__portrait">
+    <div class="about__portrait-frame"></div>
+    <img src="Frame 3304.jpg" alt="Black and white portrait of a woman wearing a sun hat">
+  </div>
+
+  <div class="about__text">
+    <p class="about__eyebrow">About Me</p>
+    <p class="about__body">
+      Lorem ipsum dolor sit amet. Amet mil mi, arcus leo vitae placerat tristique.
+      Rhoncus diam, posuere bibendum nunc ultricies mi eget. Integer interdum semper
+      massa non convallis eu sed senectus scelerisque dignissim ornare. Etiam pharetra
+      enim lectus urna quis eget phasellus pharetra egestas suspendisse.
+    </p>
+  </div>
+
+  <div class="about__stack">
+    <div class="about__stack-panel about__stack-panel--back"></div>
+    <div class="about__stack-panel about__stack-panel--front"></div>
+    <img src="Rectangle 307.jpg" alt="Bride holding a bouquet in a forest clearing">
+  </div>
+</section>
+
+<p class="about__ticker">
+  Nunc sed sit ut, mi leo libero pharetra rhoncus. Suspendisse venenatis imperdiet vulputate at, mi rhoncus diam.
+</p>
+
+</body>
+</html>
